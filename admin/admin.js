@@ -1,5 +1,5 @@
 /* =========================================================
-   Panel administracyjny CMS - Gmina Siodlo
+   Panel administracyjny CMS
    ========================================================= */
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
