@@ -576,5 +576,3 @@ function renderStats(){
   ].map(([k,v])=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>'+k+'</span><b>'+v+'</b></div>').join('');
 }
 ```[cite: 2]
-
-3. Zapisz plik i odśwież stronę (`Ctrl + Shift + R`). Czerwony `SyntaxError` powinien zniknąć[cite: 4].
