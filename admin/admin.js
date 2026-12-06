@@ -28,9 +28,8 @@ function esc(t){ return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
   if(!sb){ $('#g-err').textContent='Brak konfiguracji Supabase (config.js).'; return; }
   const {data:{session}} = await sb.auth.getSession();
 
-  bindNav(); bindEditor(); bindButtons(); bindRealtime();
+  bindNav(); bindEditor(); bindButtons(); bindRealtime(); bindLogin();
   if(session) await enter(session);
-  else bindLogin();
 })();
 
 function bindLogin(){
@@ -47,7 +46,11 @@ function bindLogin(){
 
 async function enter(session){
   let prof = null;
-  try{ const r = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle(); prof = r.data; }catch(e){}
+  try{
+    const r = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+    if(r.error) console.warn('profiles error:', r.error);
+    prof = r.data;
+  }catch(e){ console.warn('profiles catch:', e); }
   const role = (prof && prof.role) || 'user';
   if(!prof || role === 'user'){
     $('#g-err').textContent = 'Twoje konto nie ma uprawnień do panelu (rola: ' + role + '). Skontaktuj się z administratorem.';
@@ -175,7 +178,7 @@ function bindEditor(){
     if(k==='k'){ e.preventDefault(); const u = prompt('Adres linku:'); if(u) exec('createLink', u); }
   });
   document.addEventListener('paste', e => {
-    if(!$('#p-body').isFocused && document.activeElement !== $('#p-body')) return;
+    if(document.activeElement !== $('#p-body')) return;
     e.preventDefault();
     const t = (e.clipboardData||window.clipboardData).getData('text/plain');
     document.execCommand('insertText', false, t);
@@ -572,3 +575,4 @@ function renderStats(){
     ['Nieprzeczytane wiadomości', unread]
   ].map(([k,v])=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>'+k+'</span><b>'+v+'</b></div>').join('');
 }
+```[cite: 2]
