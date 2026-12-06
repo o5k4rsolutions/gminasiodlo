@@ -3,8 +3,8 @@
    Wpisz dane ze swojego projektu:
    Supabase > Project Settings > API
    ========================================================= */
-const SUPABASE_URL      = 'https://TWOJ-PROJEKT.supabase.co';
-const SUPABASE_ANON_KEY = 'TWOJ_ANON_KEY';
+const SUPABASE_URL      = 'https://zjvhsfkrhhzkkmzolwsa.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_C3kYLSD0Q_Gwq4p3dKwHxA_ZcYZr4Gb';
 
 /* --- klient --- */
 const CONFIG_OK = SUPABASE_URL.indexOf('TWOJ') === -1 && SUPABASE_ANON_KEY.indexOf('TWOJ') === -1;
