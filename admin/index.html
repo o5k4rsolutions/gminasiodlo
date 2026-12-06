@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel administracyjny - Gmina Siodło</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGOWANIE / BRAK UPRAWNIEN -->
+<div id="gate">
+  <div class="box">
+    <h1>Panel administracyjny</h1>
+    <p>Gmina Siodło · logowanie redaktora</p>
+    <input id="g-email" type="email" placeholder="Adres e-mail" autocomplete="username">
+    <input id="g-pass" type="password" placeholder="Hasło" autocomplete="current-password">
+    <button id="g-btn">Zaloguj się</button>
+    <div class="err" id="g-err"></div>
+    <p style="margin:14px 0 0"><a href="../login.html" style="color:#1B5A8C;font-weight:600">Rejestracja / przypomnienie hasła →</a></p>
+  </div>
+</div>
+
+<div id="app">
+  <aside class="side">
+    <div class="brand">Gmina Siodło<small>Panel CMS</small></div>
+    <nav id="nav">
+      <button data-v="dash" class="on">📊 Pulpit</button>
+      <button data-v="posts">📰 Ogłoszenia</button>
+      <button data-v="banners">🖼 Banery</button>
+      <button data-v="ticker">📢 Pasek ogłoszeń</button>
+      <button data-v="messages">✉️ Wiadomości <span class="badge" id="badge-msg" hidden>0</span></button>
+      <button data-v="media">🗂 Media</button>
+      <button data-v="users">👥 Użytkownicy</button>
+      <button data-v="settings">⚙️ Ustawienia</button>
+    </nav>
+    <div class="who">
+      <div id="who-name">—</div>
+      <div id="who-role" style="opacity:.75">—</div>
+      <button class="btn ghost sm" id="logout" style="width:100%;margin-top:10px">Wyloguj</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- PULPIT -->
+    <section class="view on" id="v-dash">
+      <div class="top">
+        <div><h2>Pulpit</h2><div class="sub">Podsumowanie zawartości serwisu</div></div>
+        <div class="bar">
+          <button class="btn" data-goto="posts">+ Nowe ogłoszenie</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="card"><h3>Ostatnie wiadomości z formularza</h3><div id="dash-msg"><p class="empty">Brak danych.</p></div></div>
+        </div>
+        <div>
+          <div class="card"><h3>Statystyki</h3><div id="stats"></div></div>
+          <div class="card"><h3>Szybkie akcje</h3>
+            <button class="btn ghost sm" style="margin-bottom:8px;width:100%" data-goto="banners">Zarządzaj banerami</button>
+            <button class="btn ghost sm" style="margin-bottom:8px;width:100%" data-goto="ticker">Edytuj pasek ogłoszeń</button>
+            <button class="btn ghost sm" style="width:100%" data-goto="media">Wgraj zdjęcia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OGŁOSZENIA -->
+    <section class="view" id="v-posts">
+      <div class="top">
+        <div><h2>Ogłoszenia</h2><div class="sub">Przeciągnij kartę, aby zmienić kolejność na stronie</div></div>
+        <div class="bar">
+          <button class="btn" id="new-post">+ Nowe ogłoszenie</button>
+          <button class="btn ghost" id="back-posts" hidden>← Lista</button>
+        </div>
+      </div>
+
+      <div id="posts-list-view">
+        <div class="card"><h3>Wszystkie ogłoszenia</h3><div class="list" id="posts-list"></div></div>
+      </div>
+
+      <div id="post-edit-view" hidden>
+        <div class="grid">
+          <div class="card">
+            <label>Tytuł</label>
+            <input type="text" id="p-title" placeholder="Tytuł ogłoszenia">
+            <label>Zajawka (krótki opis na kafelku)</label>
+            <input type="text" id="p-excerpt" placeholder="Krótki opis…">
+            <label>Kategoria</label>
+            <input type="text" id="p-category" placeholder="np. Informacje, Wydarzenia, Komunikaty">
+            <label>Treść</label>
+            <div class="editor-wrap">
+              <div class="tb" id="tb">
+                <button data-cmd="bold" title="Pogrubienie (Ctrl+B)"><b>B</b></button>
+                <button data-cmd="italic" title="Kursywa (Ctrl+I)"><i>I</i></button>
+                <button data-cmd="underline" title="Podkreślenie (Ctrl+U)"><u>U</u></button>
+                <button data-cmd="strikeThrough" title="Przekreślenie"><s>S</s></button>
+                <span class="sep"></span>
+                <button data-block="h2" title="Nagłówek 2">H2</button>
+                <button data-block="h3" title="Nagłówek 3">H3</button>
+                <button data-block="p" title="Akapit">¶</button>
+                <button data-block="blockquote" title="Cytat">❝</button>
+                <span class="sep"></span>
+                <button data-cmd="insertUnorderedList" title="Lista punktowana">•</button>
+                <button data-cmd="insertOrderedList" title="Lista numerowana">1.</button>
+                <button data-cmd="justifyLeft" title="Wyrównaj do lewej">⇤</button>
+                <button data-cmd="justifyCenter" title="Wyśrodkuj">↔</button>
+                <span class="sep"></span>
+                <button id="tb-link" title="Wstaw link">🔗</button>
+                <button id="tb-img" title="Wstaw zdjęcie z galerii">🖼</button>
+                <button id="tb-btn" title="Wstaw przycisk (CTA)">🔘</button>
+                <button data-cmd="insertHorizontalRule" title="Linia">―</button>
+                <button data-cmd="removeFormat" title="Wyczyść formatowanie">✖</button>
+              </div>
+              <div class="ed" id="p-body" contenteditable="true"></div>
+            </div>
+            <div class="hint">Skróty: Ctrl+B pogrubienie · Ctrl+I kursywa · Ctrl+K link · Ctrl+Z cofnij</div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3>Ustawienia</h3>
+              <div class="switch"><input type="checkbox" id="p-published"><label for="p-published" style="margin:0">Opublikowane</label></div>
+              <div class="switch"><input type="checkbox" id="p-pinned"><label for="p-pinned" style="margin:0">Przypięte (na górze)</label></div>
+              <label>Link (slug) — opcjonalnie</label>
+              <input type="text" id="p-slug" placeholder="auto">
+              <div class="bar" style="margin-top:16px">
+                <button class="btn" id="p-save">Zapisz</button>
+                <button class="btn danger" id="p-delete">Usuń</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Zdjęcie główne</h3>
+              <img id="p-cover-prev" style="width:100%;border-radius:8px;display:none" alt="">
+              <div class="bar" style="margin-top:10px">
+                <button class="btn ghost sm" id="p-cover-pick">Wybierz z galerii</button>
+                <button class="btn ghost sm" id="p-cover-up">Wgraj</button>
+                <button class="btn danger sm" id="p-cover-del">Usuń</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANERY -->
+    <section class="view" id="v-banners">
+      <div class="top">
+        <div><h2>Banery</h2><div class="sub">Slajder na stronie głównej · kolejność przeciąganiem</div></div>
+        <div class="bar"><button class="btn" id="new-banner">+ Nowy baner</button></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Lista banerów</h3><div class="list" id="banners-list"></div></div>
+        <div class="card" id="banner-form" hidden>
+          <h3 id="banner-form-title">Nowy baner</h3>
+          <label>Plik (zdjęcie)</label>
+          <img id="b-prev" style="width:100%;border-radius:8px;display:none" alt="">
+          <div class="bar" style="margin-top:8px">
+            <button class="btn ghost sm" id="b-up">Wgraj zdjęcie</button>
+            <button class="btn ghost sm" id="b-pick">Z galerii</button>
+          </div>
+          <label>Tytuł (wewnętrzny)</label>
+          <input type="text" id="b-title">
+          <label>Opis alternatywny (alt)</label>
+          <input type="text" id="b-alt">
+          <label>Link po kliknięciu (URL)</label>
+          <input type="text" id="b-link" placeholder="https://…">
+          <div class="switch"><input type="checkbox" id="b-active" checked><label for="b-active" style="margin:0">Aktywny</label></div>
+          <div class="bar" style="margin-top:16px">
+            <button class="btn" id="b-save">Zapisz baner</button>
+            <button class="btn danger" id="b-delete">Usuń</button>
+            <button class="btn ghost" id="b-cancel">Anuluj</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <section class="view" id="v-ticker">
+      <div class="top">
+        <div><h2>Pasek ogłoszeń</h2><div class="sub">Przewijany pasek na górze strony — kolejność przeciąganiem</div></div>
+        <div class="bar"><button class="btn" id="new-ticker">+ Dodaj wpis</button></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Wpisy w pasku</h3><div class="list" id="ticker-list"></div></div>
+        <div class="card" id="ticker-form" hidden>
+          <h3 id="ticker-form-title">Nowy wpis</h3>
+          <label>Treść</label>
+          <input type="text" id="t-text" placeholder="np. Zapraszamy na festyn">
+          <label>Link (opcjonalnie)</label>
+          <input type="text" id="t-link" placeholder="https://…">
+          <div class="switch"><input type="checkbox" id="t-active" checked><label for="t-active" style="margin:0">Aktywny</label></div>
+          <div class="bar" style="margin-top:16px">
+            <button class="btn" id="t-save">Zapisz</button>
+            <button class="btn danger" id="t-delete">Usuń</button>
+            <button class="btn ghost" id="t-cancel">Anuluj</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIADOMOŚCI -->
+    <section class="view" id="v-messages">
+      <div class="top">
+        <div><h2>Wiadomości</h2><div class="sub">Formularz kontaktowy — aktualizacja na żywo</div></div>
+        <div class="bar"><button class="btn ghost" id="m-refresh">Odśwież</button></div>
+      </div>
+      <div id="messages-list"></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="view" id="v-media">
+      <div class="top">
+        <div><h2>Media</h2><div class="sub">Zdjęcia trzymane w Supabase Storage (bucket „media”)</div></div>
+        <div class="bar"><button class="btn" id="media-up">Wgraj zdjęcia</button></div>
+      </div>
+      <div class="card"><div class="media-grid" id="media-grid"></div></div>
+    </section>
+
+    <!-- UŻYTKOWNICY -->
+    <section class="view" id="v-users">
+      <div class="top">
+        <div><h2>Użytkownicy</h2><div class="sub">Konta trzymane w Supabase Auth</div></div>
+      </div>
+      <div class="card"><div class="list" id="users-list"></div></div>
+    </section>
+
+    <!-- USTAWIENIA -->
+    <section class="view" id="v-settings">
+      <div class="top"><div><h2>Ustawienia</h2><div class="sub">Dane strony</div></div></div>
+      <div class="card" style="max-width:520px">
+        <label>Nazwa strony</label><input type="text" id="st-name">
+        <label>E-mail kontaktowy</label><input type="text" id="st-email">
+        <label>Telefon</label><input type="text" id="st-phone">
+        <label>Tekst w stopce</label><input type="text" id="st-footer">
+        <div class="bar" style="margin-top:16px"><button class="btn" id="st-save">Zapisz ustawienia</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="file-input" accept="image/*" multiple hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
