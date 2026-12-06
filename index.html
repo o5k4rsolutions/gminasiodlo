@@ -14,7 +14,6 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
 a{color:inherit;text-decoration:none}svg{max-width:100%}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-/* header */
 #hd{position:sticky;top:0;z-index:50;background:#fff;color:#0F2F47;box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow .25s}
 #hd.sc{box-shadow:0 2px 14px rgba(15,47,71,.18)}
 .fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
@@ -46,7 +45,6 @@ a:hover{color:var(--blue)}
 .drop{max-height:0;overflow:hidden;background:#fff;transition:max-height .3s ease;border-top:0 solid var(--line)}
 .drop.open{max-height:420px;border-top-width:1px}
 .drop a{display:block;padding:12px 24px;font-weight:500;border-bottom:1px solid var(--line)}
-/* hero */
 .hero{margin-top:14px}
 .slides{position:relative;aspect-ratio:16/4.6;min-height:150px;background:#0F2238;color:#fff;overflow:hidden;border-radius:4px}
 .sl{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;opacity:0;transition:opacity .5s}
@@ -56,7 +54,6 @@ a:hover{color:var(--blue)}
 .arw .ar{width:16px}.arw.p{left:36px}.arw.p .ar{transform:scaleX(-1)}.arw.n{right:36px}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#fff;opacity:.55;cursor:pointer}.dots button.on{opacity:1;background:var(--gold)}
-/* sections */
 .tag{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;padding:4px 10px;letter-spacing:.02em;border-radius:2px}
 h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 12px;font-weight:700}
 section{padding:28px 0}
@@ -88,7 +85,6 @@ label{display:block;font-size:13px;font-weight:500;margin:6px 0 4px;text-transfo
 input,select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid #8896A2;background:#fff;color:#0F2F47;border-radius:3px}
 textarea{min-height:90px;resize:vertical}
 .cr .btn{margin:14px 0 0 auto;display:flex}.ok{display:none;margin-top:10px;font-size:14px;color:var(--green);font-weight:600}
-/* footer */
 footer{background:var(--blue);color:#fff;margin-top:20px;padding:28px 0 14px}
 .ft{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
 .flogo{height:78px;width:auto}
@@ -101,7 +97,6 @@ footer{background:var(--blue);color:#fff;margin-top:20px;padding:28px 0 14px}
 .nav{display:none}.burger{width:40px;opacity:1}.icons a span{display:none}.icons{gap:14px}.arw.p{left:10px}.arw.n{right:10px}.by{margin-left:0}}
 @media(max-width:640px){.bar{gap:10px}.logo{height:44px}.search{display:none}.tiles{grid-template-columns:1fr}.tile{min-height:200px}.fr{grid-template-columns:1fr}.fl{grid-template-rows:repeat(2,auto)}.stats{gap:24px}}
 
-/* === poprawki mobile + desktop === */
 [hidden]{display:none!important}
 body{overflow-x:clip}
 .nav{width:calc(100% - 48px);max-width:1152px;margin:0 auto}
@@ -211,7 +206,6 @@ bg.onclick=()=>tog(!dr.classList.contains('open'));dr.onclick=e=>{if(e.target.ta
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 const fmt=d=>new Date(d).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
-/* banery */
 const sbox=$('#sl'),dots=sbox.querySelector('.dots');let S=[],i=0,t;
 function go(k){if(!S.length)return;i=(k+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i));clearInterval(t);if(S.length>1)t=setInterval(()=>go(i+1),6000)}
 async function loadBanners(){const{data}=await sb.from('banners').select('*').eq('active',true).order('pos');const arw=sbox.querySelector('.arw');
@@ -224,14 +218,12 @@ async function loadBanners(){const{data}=await sb.from('banners').select('*').eq
 sbox.querySelector('.arw.p').onclick=()=>go(i-1);sbox.querySelector('.arw.n').onclick=()=>go(i+1);
 let x0;sbox.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 sbox.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1))});
-/* pasek ogłoszeń: przesuwa się tylko gdy się nie mieści */
 async function loadTicker(){const{data}=await sb.from('ticker').select('*').eq('active',true).order('pos');if(!data?.length)return;
  const ann=$('#ann'),mq=$('#mq');ann.hidden=false;
  const set=data.map(r=>r.link?`<a href="${esc(safe(r.link))}">${esc(r.text)}</a>`:`<span>${esc(r.text)}</span>`).join('');
  const fit=()=>{mq.className='mq';mq.style.animation='none';mq.innerHTML=set;const w=mq.offsetWidth;mq.style.animation='';
   if(w>ann.clientWidth){mq.innerHTML=set+set;mq.style.setProperty('--d',Math.max(8,w/60)+'s')}else mq.className='mq st'};
  fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)})}
-/* ogłoszenia */
 let P=[],all=false;
 const card=p=>`<article class="card"><div class="ph">${p.cover?`<img src="${esc(pub(p.cover))}" alt="" loading="lazy">`:'ZDJĘCIE'}</div><div class="cb"><small>Dodano: ${fmt(p.created_at)}</small><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><button class="btn sm" data-id="${p.id}">Czytaj dalej ${AR}</button></div></article>`;
 function draw(){$('#news').innerHTML=(all?P:P.slice(0,6)).map(card).join('')||'<p>Brak ogłoszeń.</p>';$('#all').hidden=P.length<=6;$('#all').firstChild.textContent=all?'Pokaż mniej ':'Zobacz wszystkie '}
@@ -244,7 +236,6 @@ $('#news').onclick=async e=>{const b=e.target.closest('[data-id]');if(!b)return;
  $('#mi').innerHTML=data.cover?`<img class="cv" src="${esc(pub(data.cover))}" alt="">`:'';$('#mbody').innerHTML=san(data.body);
  md.hidden=false;document.body.style.overflow='hidden';md.scrollTop=0};
 md.onclick=e=>{if(e.target===md||e.target.closest('.x'))close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-/* formularz kontaktowy -> Supabase */
 $('#cf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),ok=$('#ok');b.disabled=true;
  const{error}=await sb.from('messages').insert({name:$('#n').value.trim(),email:$('#e').value.trim(),topic:$('#t').value,message:$('#m').value.trim()});
  ok.style.display='block';ok.style.color=error?'#B42318':'';ok.textContent=error?'Nie udało się wysłać wiadomości. Spróbuj ponownie później.':'Dziękujemy! Wiadomość została wysłana.';
