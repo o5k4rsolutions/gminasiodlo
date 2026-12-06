@@ -1,6 +1,6 @@
 // === WPISZ SWOJE DANE Z SUPABASE (Project Settings → API) ===
-window.SB_URL = 'https://TWOJ-PROJEKT.supabase.co';
-window.SB_KEY = 'TWOJ_ANON_PUBLIC_KEY'; // klucz "anon public" (NIE service_role!)
+window.SB_URL = 'https://zjvhsfkrhhzkkmzolwsa.supabase.co';
+window.SB_KEY = 'sb_publishable_C3kYLSD0Q_Gwq4p3dKwHxA_ZcYZr4Gb'; // klucz "anon public" (NIE service_role!)
 
 window.sb = supabase.createClient(SB_URL, SB_KEY);
 window.pub = p => p ? sb.storage.from('media').getPublicUrl(p).data.publicUrl : '';
